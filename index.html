@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Isso é um cachimbo?</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <link 
+        rel="stylesheet"
+        href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css"
+    >
+
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+    <style>
+
+        body{
+            margin: 0;
+
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background-color: #f0f0f0;
+
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .caixa{
+            background-color: white;
+
+            width: 420px;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+
+            text-align: center;
+        }
+
+        .caixa img{
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        h2{
+            margin-top: 20px;
+            color: #222;
+        }
+
+        .opcoes{
+            margin: 25px 0;
+        }
+
+        .opcoes label{
+            margin: 0 15px;
+            font-size: 18px;
+        }
+
+        button{
+            background-color: #222;
+            color: white;
+
+            border: none;
+
+            padding: 12px 24px;
+
+            border-radius: 8px;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background-color: #444;
+        }
+        
+        #dialogo{
+            display: none;
+        }
+
+    </style>
+</head>
+
+<body>
+    
+    <div class="caixa">
+
+        <img 
+            src="./img/pipe.png" 
+            alt="Cachimbo de Magritte"
+        >
+
+        <h2>Is this a pipe?</h2>
+
+        <div class="opcoes">
+
+            <label>
+                <input 
+                    type="radio" 
+                    name="resposta" 
+                    value="Sim"
+                >
+                Yes
+            </label>
+
+            <label>
+                <input 
+                    type="radio" 
+                    name="resposta" 
+                    value="Não"
+                >
+                No
+            </label>
+
+        </div>
+
+        <button id="btnEnviar">
+            Submeter Resposta
+        </button>
+
+    </div>
+
+    <div id="dialogo" title="Resposta">
+
+        <p>This is not a pipe.</p>
+
+    </div>
+
+    <script>
+
+        
+        $(document).ready(function(){
+
+            
+            $("#btnEnviar").click(function(){
+
+                
+                let resposta = $("input[name='resposta']:checked").val();
+
+                
+                if(resposta === undefined){
+
+                    
+                    $("<div>Selecione uma opção antes de enviar.</div>").dialog({
+                        modal: true,
+                        title: "Aviso"
+                    });
+
+                }else{
+
+                    $("#dialogo").dialog({
+
+                        modal: true,
+                        width: 350
+
+                    });
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
